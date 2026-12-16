@@ -20,3 +20,14 @@ CREATE TABLE IF NOT EXISTS login_attempts (
 );
 
 CREATE INDEX IF NOT EXISTS login_attempts_ip_hash_idx ON login_attempts (ip_hash, created_at);
+
+-- Resume PDFs uploaded from the admin page. The newest row is the one served at /resume.
+CREATE TABLE IF NOT EXISTS resumes (
+  id           BIGSERIAL PRIMARY KEY,
+  file_name    TEXT        NOT NULL,
+  size_bytes   INTEGER     NOT NULL,
+  data         BYTEA       NOT NULL,
+  uploaded_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS resumes_uploaded_at_idx ON resumes (uploaded_at DESC);

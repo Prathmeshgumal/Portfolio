@@ -23,7 +23,7 @@ export const DATA = {
   summary:
     "I'm a Full-Stack AI Engineer at [Deepstack Software](/#work) in Hyderabad. I work across the whole product lifecycle — spotting a business problem, designing the solution, then building and shipping it.\n\nAt RAAM Group I [built a centralized dealership CRM](/#work) that turned scattered sales operations into one system used across Ather and Toyota dealerships. At Deepstack I build AI-driven platforms with the Claude Agent SDK, and in my own time I ship products like [Pedit](/#projects), an AI video editor, using Claude Code and Codex.",
   availability: "Open to SDE and AI Engineer roles · Pune or remote",
-  resumeUrl: "/Prathmesh_Gumal_Resume.pdf",
+  resumeUrl: "/resume",
   avatarUrl: "/me.jpg",
   skills: [
     { name: "Python", icon: Python },
