@@ -34,8 +34,7 @@ export default function Page() {
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <a
                     href={DATA.resumeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    download="Prathmesh_Gumal_Resume.pdf"
                     className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
                   >
                     <FileText className="size-4" aria-hidden />
