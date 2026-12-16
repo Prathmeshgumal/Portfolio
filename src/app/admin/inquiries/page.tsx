@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, Phone, Trash2 } from "lucide-react";
 import { deleteInquiry, logout } from "@/app/actions/admin";
+import { AdminNav } from "@/components/admin-nav";
 import { Button } from "@/components/ui/button";
 import { db, type Inquiry } from "@/lib/db";
 import { requireAdmin } from "@/lib/session";
@@ -29,13 +30,16 @@ export default async function InquiriesPage() {
   return (
     <main className="flex flex-col gap-6">
       <div className="flex items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight">Inquiries</h1>
-          <p className="text-sm text-muted-foreground">
-            {inquiries.length === 0
-              ? "No messages yet."
-              : `${inquiries.length} message${inquiries.length === 1 ? "" : "s"}, newest first.`}
-          </p>
+        <div className="flex flex-col gap-2">
+          <AdminNav current="/admin/inquiries" />
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight">Inquiries</h1>
+            <p className="text-sm text-muted-foreground">
+              {inquiries.length === 0
+                ? "No messages yet."
+                : `${inquiries.length} message${inquiries.length === 1 ? "" : "s"}, newest first.`}
+            </p>
+          </div>
         </div>
         <form action={logout}>
           <Button variant="outline" size="sm" type="submit">

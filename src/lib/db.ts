@@ -31,3 +31,10 @@ export type Inquiry = {
   note: string;
   created_at: Date;
 };
+
+export type ResumeInfo = {
+  id: string;
+  file_name: string;
+  size_bytes: number;
+  uploaded_at: Date;
+};
