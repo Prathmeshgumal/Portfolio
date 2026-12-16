@@ -21,14 +21,14 @@ const BlurFadeText = ({
   text,
   className,
   variant,
-  duration = 0.4,
+  duration = 0.25,
   characterDelay = 0.03,
   delay = 0,
   yOffset = 8,
   animateByCharacter = false,
 }: BlurFadeTextProps) => {
   const defaultVariants: Variants = {
-    hidden: { y: -yOffset, opacity: 0, filter: "blur(8px)" },
+    hidden: { y: -yOffset, opacity: 0, filter: "blur(2px)" },
     visible: { y: 0, opacity: 1, filter: "blur(0px)" },
   };
   const combinedVariants = variant || defaultVariants;
@@ -39,7 +39,7 @@ const BlurFadeText = ({
       <div className="flex">
         {characters.map((char, i) => {
           const charVariants: Variants = {
-            hidden: { y: -yOffset, opacity: 0, filter: "blur(8px)" },
+            hidden: { y: -yOffset, opacity: 0, filter: "blur(2px)" },
             visible: { y: 0, opacity: 1, filter: "blur(0px)" },
           };
           return (
