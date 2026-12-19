@@ -14,60 +14,66 @@ const BLUR_FADE_DELAY = 0.04;
 
 export default function Page() {
   return (
-    <main className="min-h-dvh flex flex-col gap-14 relative">
+    <main className="min-h-dvh flex flex-col gap-20 md:gap-24 relative">
       <section id="hero">
-        <div className="mx-auto w-full max-w-2xl space-y-8">
-          <div className="gap-2 gap-y-6 flex flex-col md:flex-row justify-between">
-            <div className="gap-2 flex flex-col order-2 md:order-1">
-              <BlurFadeText
-                delay={BLUR_FADE_DELAY}
-                className="text-3xl font-semibold tracking-tighter sm:text-4xl lg:text-5xl"
-                yOffset={8}
-                text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
-              />
-              <BlurFadeText
-                className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
-                delay={BLUR_FADE_DELAY}
-                text={DATA.description}
-              />
-              <BlurFade delay={BLUR_FADE_DELAY * 2}>
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <a
-                    href={DATA.resumeUrl}
-                    download="Prathmesh_Gumal_Resume.pdf"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
-                  >
-                    <FileText className="size-4" aria-hidden />
-                    Download resume
-                  </a>
-                  <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-                    <span className="size-2 rounded-full bg-emerald-500" aria-hidden />
-                    {DATA.availability}
-                  </span>
-                </div>
-              </BlurFade>
-            </div>
-            <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
-              <div data-byte-perch data-byte-say="that's my human 👋" className="w-fit">
-                <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
-                  <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
-                  <AvatarFallback>{DATA.initials}</AvatarFallback>
-                </Avatar>
+        <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between md:gap-12">
+          <div className="flex flex-col gap-4 order-2 md:order-1 md:max-w-[720px]">
+            <BlurFadeText
+              delay={BLUR_FADE_DELAY}
+              className="text-4xl font-semibold tracking-tighter sm:text-5xl lg:text-6xl"
+              yOffset={8}
+              text={`Hi, I'm ${DATA.name.split(" ")[0]}`}
+            />
+            <BlurFadeText
+              className="text-muted-foreground text-lg md:text-xl leading-relaxed"
+              delay={BLUR_FADE_DELAY}
+              text={DATA.description}
+            />
+            <BlurFade delay={BLUR_FADE_DELAY * 2}>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href={DATA.resumeUrl}
+                  download="Prathmesh_Gumal_Resume.pdf"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                >
+                  <FileText className="size-4" aria-hidden />
+                  Download resume
+                </a>
+                <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+                  <span className="size-2 rounded-full bg-emerald-500" aria-hidden />
+                  {DATA.availability}
+                </span>
               </div>
             </BlurFade>
           </div>
+          <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2 flex-none">
+            <div data-byte-perch data-byte-say="that's my human 👋" className="w-fit">
+              <Avatar className="size-28 md:size-44 lg:size-48 border rounded-full shadow-lg ring-4 ring-muted">
+                <AvatarImage alt={DATA.name} src={DATA.avatarUrl} />
+                <AvatarFallback>{DATA.initials}</AvatarFallback>
+              </Avatar>
+            </div>
+          </BlurFade>
         </div>
       </section>
       <section id="about">
-        <div className="flex min-h-0 flex-col gap-y-4">
+        <div className="flex min-h-0 flex-col gap-y-6">
           <BlurFade delay={BLUR_FADE_DELAY * 3}>
-            <h2 data-byte-perch data-byte-say="he ships fast ⚡" className="w-fit text-xl font-bold">About</h2>
+            <h2 data-byte-perch data-byte-say="he ships fast ⚡" className="w-fit text-2xl font-bold">About</h2>
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 4}>
-            <div className="prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
-              <Markdown>
-                {DATA.summary}
-              </Markdown>
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12 lg:items-start">
+              <div className="prose max-w-[700px] text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert md:text-[17px]">
+                <Markdown>{DATA.summary}</Markdown>
+              </div>
+              <dl className="flex flex-col gap-4 rounded-xl border bg-card p-5 text-sm">
+                {DATA.quickFacts.map((fact) => (
+                  <div key={fact.label} className="flex justify-between gap-4">
+                    <dt className="text-muted-foreground">{fact.label}</dt>
+                    <dd className="text-right font-medium">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
           </BlurFade>
         </div>
@@ -75,7 +81,7 @@ export default function Page() {
       <section id="work">
         <div className="flex min-h-0 flex-col gap-y-6">
           <BlurFade delay={BLUR_FADE_DELAY * 5}>
-            <h2 data-byte-perch data-byte-say="built a CRM for Toyota!" className="w-fit text-xl font-bold">Work Experience</h2>
+            <h2 data-byte-perch data-byte-say="built a CRM for Toyota!" className="w-fit text-2xl font-bold">Work Experience</h2>
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 6}>
             <WorkSection />
@@ -85,7 +91,7 @@ export default function Page() {
       <section id="education">
         <div className="flex min-h-0 flex-col gap-y-6">
           <BlurFade delay={BLUR_FADE_DELAY * 7}>
-            <h2 data-byte-perch data-byte-say="CGPA 8.1 📚" className="w-fit text-xl font-bold">Education</h2>
+            <h2 data-byte-perch data-byte-say="CGPA 8.1 📚" className="w-fit text-2xl font-bold">Education</h2>
           </BlurFade>
           <div className="flex flex-col gap-8">
             {DATA.education.map((education, index) => (
@@ -131,16 +137,44 @@ export default function Page() {
         </div>
       </section>
       <section id="skills">
-        <div className="flex min-h-0 flex-col gap-y-4">
+        <div className="flex min-h-0 flex-col gap-y-6">
           <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <h2 data-byte-perch data-byte-say="so many tools 🛠️" className="w-fit text-xl font-bold">Skills</h2>
+            <h2 data-byte-perch data-byte-say="so many tools 🛠️" className="w-fit text-2xl font-bold">Skills</h2>
           </BlurFade>
-          <div className="flex flex-wrap gap-2">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.015}>
-                <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
-                  {skill.icon && <skill.icon className="size-4 rounded overflow-hidden object-contain" />}
-                  <span className="text-foreground text-sm font-medium">{skill.name}</span>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {DATA.skillGroups.map((group, index) => (
+              <BlurFade
+                key={group.title}
+                delay={BLUR_FADE_DELAY * 10 + index * 0.05}
+                className="h-full"
+              >
+                <div className="flex h-full flex-col gap-4 rounded-xl border bg-card p-5">
+                  <div className="flex items-center gap-3">
+                    <div className="flex size-9 flex-none items-center justify-center rounded-lg border bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                      <group.icon className="size-[18px]" aria-hidden />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="font-mono text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="font-semibold leading-tight">{group.title}</h3>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {group.skills.map((skill) => (
+                      <div
+                        key={skill.name}
+                        className="flex h-8 w-fit items-center gap-2 rounded-lg border bg-background px-3"
+                      >
+                        <skill.icon
+                          className="size-4 flex-none"
+                          style={skill.color ? { color: skill.color } : undefined}
+                          aria-hidden
+                        />
+                        <span className="text-sm font-medium text-foreground">{skill.name}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </BlurFade>
             ))}
@@ -152,7 +186,7 @@ export default function Page() {
           <ProjectsSection />
         </BlurFade>
       </section>
-      <section id="contact">
+      <section id="contact" className="mx-auto w-full max-w-3xl">
         <BlurFade delay={BLUR_FADE_DELAY * 16}>
           <ContactSection />
         </BlurFade>

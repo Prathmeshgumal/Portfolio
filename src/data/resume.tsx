@@ -1,15 +1,56 @@
 import { Icons } from "@/components/icons";
-import { HomeIcon } from "lucide-react";
-import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
-import { Typescript } from "@/components/ui/svgs/typescript";
-import { Python } from "@/components/ui/svgs/python";
-import { Postgresql } from "@/components/ui/svgs/postgresql";
-import { Docker } from "@/components/ui/svgs/docker";
-import { ReactLight } from "@/components/ui/svgs/reactLight";
+import {
+  Bot,
+  Cloud,
+  Code2,
+  Database,
+  FileSearch,
+  HomeIcon,
+  Server,
+  Smartphone,
+  Trees,
+} from "lucide-react";
+import { FaAws } from "react-icons/fa";
+import {
+  SiCelery,
+  SiClaude,
+  SiCplusplus,
+  SiDocker,
+  SiFastapi,
+  SiGit,
+  SiLangchain,
+  SiLanggraph,
+  SiMeta,
+  SiModelcontextprotocol,
+  SiNextdotjs,
+  SiPostgresql,
+  SiPrisma,
+  SiPython,
+  SiReact,
+  SiRedis,
+  SiSentry,
+  SiSupabase,
+  SiTypescript,
+} from "react-icons/si";
+
+type IconComponent = React.ComponentType<{
+  className?: string;
+  style?: React.CSSProperties;
+  "aria-hidden"?: boolean;
+}>;
 
 type Skill = {
   name: string;
-  icon?: React.ComponentType<React.SVGProps<SVGSVGElement>>;
+  icon: IconComponent;
+  // Brand colour for the logo. Left out for logos that are black or very
+  // dark, so they follow the text colour and stay visible in dark mode.
+  color?: string;
+};
+
+type SkillGroup = {
+  title: string;
+  icon: IconComponent;
+  skills: Skill[];
 };
 
 export const DATA = {
@@ -25,30 +66,72 @@ export const DATA = {
   availability: "Open to SDE and AI Engineer roles · Pune or remote",
   resumeUrl: "/Prathmesh_Gumal_Resume.pdf",
   avatarUrl: "/me.jpg",
-  skills: [
-    { name: "Python", icon: Python },
-    { name: "TypeScript", icon: Typescript },
-    { name: "C++" },
-    { name: "Next.js", icon: NextjsIconDark },
-    { name: "React Native", icon: ReactLight },
-    { name: "FastAPI" },
-    { name: "Celery" },
-    { name: "Prisma" },
-    { name: "PostgreSQL", icon: Postgresql },
-    { name: "Redis" },
-    { name: "Supabase" },
-    { name: "Claude Agent SDK" },
-    { name: "LangGraph" },
-    { name: "LangChain" },
-    { name: "RAG" },
-    { name: "MCP" },
-    { name: "FAISS" },
-    { name: "Pinecone" },
-    { name: "AWS" },
-    { name: "Docker", icon: Docker },
-    { name: "Sentry" },
-    { name: "Git" },
-  ] as Skill[],
+  quickFacts: [
+    { label: "Based in", value: "Pune, India" },
+    { label: "Currently", value: "Software Engineer, Deepstack" },
+    { label: "Education", value: "B.Tech AI & DS, VIIT" },
+    { label: "Looking for", value: "SDE · AI Engineer roles" },
+  ],
+  skillGroups: [
+    {
+      title: "Languages",
+      icon: Code2,
+      skills: [
+        { name: "Python", icon: SiPython, color: "#3776AB" },
+        { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+        { name: "C++", icon: SiCplusplus, color: "#00599C" },
+      ],
+    },
+    {
+      title: "AI & Agents",
+      icon: Bot,
+      skills: [
+        { name: "Claude Agent SDK", icon: SiClaude, color: "#D97757" },
+        { name: "LangGraph", icon: SiLanggraph },
+        { name: "LangChain", icon: SiLangchain },
+        { name: "MCP", icon: SiModelcontextprotocol },
+        { name: "RAG", icon: FileSearch, color: "#8B5CF6" },
+      ],
+    },
+    {
+      title: "Backend & APIs",
+      icon: Server,
+      skills: [
+        { name: "FastAPI", icon: SiFastapi, color: "#009688" },
+        { name: "Celery", icon: SiCelery, color: "#37814A" },
+        { name: "Prisma", icon: SiPrisma },
+      ],
+    },
+    {
+      title: "Databases & Vector Stores",
+      icon: Database,
+      skills: [
+        { name: "PostgreSQL", icon: SiPostgresql, color: "#4169E1" },
+        { name: "Redis", icon: SiRedis, color: "#DC382D" },
+        { name: "Supabase", icon: SiSupabase, color: "#3ECF8E" },
+        { name: "FAISS", icon: SiMeta, color: "#0467DF" },
+        { name: "Pinecone", icon: Trees },
+      ],
+    },
+    {
+      title: "Frontend & Mobile",
+      icon: Smartphone,
+      skills: [
+        { name: "Next.js", icon: SiNextdotjs },
+        { name: "React Native", icon: SiReact, color: "#61DAFB" },
+      ],
+    },
+    {
+      title: "Cloud & DevOps",
+      icon: Cloud,
+      skills: [
+        { name: "AWS", icon: FaAws, color: "#FF9900" },
+        { name: "Docker", icon: SiDocker, color: "#2496ED" },
+        { name: "Sentry", icon: SiSentry, color: "#7C6BC4" },
+        { name: "Git", icon: SiGit, color: "#F05032" },
+      ],
+    },
+  ] as SkillGroup[],
   navbar: [{ href: "/", icon: HomeIcon, label: "Home" }],
   contact: {
     email: "prathmeshgumal@gmail.com",

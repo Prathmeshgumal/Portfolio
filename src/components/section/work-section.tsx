@@ -1,15 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 import { useState } from "react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { DATA } from "@/data/resume";
-import { ChevronDown, ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
 import Markdown from "react-markdown";
 
 function LogoImage({ src, alt }: { src: string; alt: string }) {
@@ -33,62 +25,38 @@ function LogoImage({ src, alt }: { src: string; alt: string }) {
 
 export default function WorkSection() {
   return (
-    <Accordion
-      type="multiple"
-      defaultValue={DATA.work.map((work) => `${work.company}-${work.title}`)}
-      className="w-full grid gap-6"
-    >
+    <div className="flex flex-col">
       {DATA.work.map((work) => (
-        <AccordionItem
+        <div
           key={`${work.company}-${work.title}`}
-          value={`${work.company}-${work.title}`}
-          className="w-full border-b-0 grid gap-2"
+          className="flex flex-col gap-4 border-t py-6 md:flex-row md:gap-12"
         >
-          <AccordionTrigger className="hover:no-underline p-0 cursor-pointer transition-colors rounded-none group [&>svg]:hidden">
-            <div className="flex items-center gap-x-3 justify-between w-full text-left">
-              <div className="flex items-center gap-x-3 flex-1 min-w-0">
-                <LogoImage src={work.logoUrl} alt={work.company} />
-                <div className="flex-1 min-w-0 gap-0.5 flex flex-col">
-                  <div className="font-semibold leading-none flex items-center gap-2">
-                    {work.company}
-                    <span className="relative inline-flex items-center w-3.5 h-3.5">
-                      <ChevronRight
-                        className={cn(
-                          "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-300 ease-out",
-                          "translate-x-0 opacity-0",
-                          "group-hover:translate-x-1 group-hover:opacity-100",
-                          "group-data-[state=open]:opacity-0 group-data-[state=open]:translate-x-0"
-                        )}
-                      />
-                      <ChevronDown
-                        className={cn(
-                          "absolute h-3.5 w-3.5 shrink-0 text-muted-foreground stroke-2 transition-all duration-200",
-                          "opacity-0 rotate-0",
-                          "group-data-[state=open]:opacity-100 group-data-[state=open]:rotate-180"
-                        )}
-                      />
-                    </span>
-                  </div>
-                  <div className="font-sans text-sm text-muted-foreground">
-                    {work.title}
-                  </div>
-                </div>
+          <div className="flex items-start gap-x-3 md:w-72 md:flex-none">
+            <LogoImage src={work.logoUrl} alt={work.company} />
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <a
+                href={work.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold leading-tight hover:underline underline-offset-4"
+              >
+                {work.company}
+              </a>
+              <div className="font-sans text-sm text-muted-foreground">
+                {work.title}
               </div>
-              <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
-                <span>
-                  {work.start} - {work.end ?? "Present"}
-                </span>
+              <div className="font-mono text-xs tabular-nums text-muted-foreground">
+                {work.start} - {work.end ?? "Present"}
               </div>
             </div>
-          </AccordionTrigger>
-          <AccordionContent className="p-0 ml-13 text-xs sm:text-sm text-muted-foreground">
-            <div className="prose prose-sm max-w-full text-muted-foreground dark:prose-invert prose-p:my-1 prose-ul:my-1 prose-li:my-0.5">
+          </div>
+          <div className="min-w-0 flex-1 text-sm text-muted-foreground md:pl-0 pl-13">
+            <div className="prose prose-sm max-w-[760px] text-muted-foreground dark:prose-invert prose-p:my-1 prose-ul:my-1 prose-li:my-0.5 md:text-[15px]">
               <Markdown>{work.description}</Markdown>
             </div>
-          </AccordionContent>
-        </AccordionItem>
+          </div>
+        </div>
       ))}
-    </Accordion>
+    </div>
   );
 }
-
